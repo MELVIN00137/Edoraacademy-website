@@ -1,16 +1,566 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="https://i.postimg.cc/KY11gf7M/3.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Edora Academy – Online Learning for Kids</title>
-    <meta name="description" content="Edora Academy offers engaging online courses in abacus, Vedic math, piano, guitar, and academic subjects designed for school kids.">
-    <meta name="keywords" content="online learning, Edora Academy, abacus, piano, Vedic math, tutoring, guitar, kids education">
-    <meta name="author" content="Edora Academy">
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Edora Academy – Online Learning for Kids</title>
+<meta name="description" content="Edora Academy offers engaging online courses in abacus, Vedic math, piano, guitar, and academic subjects designed for school kids.">
+<meta name="author" content="Edora Academy">
+<meta name="theme-color" content="#F4F0E5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B3428'/%3E%3Cpath d='M7 11h18M7 21h18' stroke='%23F4F0E5' stroke-width='2'/%3E%3Ccircle cx='12' cy='11' r='4' fill='%23E8722C'/%3E%3Ccircle cx='20' cy='21' r='4' fill='%23D6E59A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&family=Instrument+Sans:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Tokens: docs/design.md (Bright Path) */
+:root{color-scheme:light;
+--background:#F4F0E5;--surface:#FFF;--surface-muted:#EAE4D3;--on-surface:#14261D;--on-surface-muted:#45564B;
+--primary:#1B3428;--primary-hover:#14261D;--on-primary:#F4F0E5;--secondary:#497E64;--on-secondary:#FFF;
+--accent:#E8722C;--accent-hover:#F0843F;--accent-edge:#B26E45;--on-accent:#14261D;
+--sky:#C9E0F2;--sky-edge:#5488B2;--lime:#D6E59A;--lime-edge:#A0AF64;--pink:#F6D7E8;--pink-edge:#BE8FA9;--peach:#F9D8C0;--peach-edge:#BA9275;
+--outline:#14261D33;--outline-inverse:#F4F0E533;
+--display:103px;--closing:98px;--h1:82px;--stat:62px;--h2:30px;--h3:24px;--h4:20px;
+--head:'Bricolage Grotesque','Trebuchet MS',sans-serif;--text:'Instrument Sans',system-ui,sans-serif;
+--section:150px;--gut:30px}
+@media(max-width:1199px){:root{--display:62px;--closing:56px;--h1:50px;--stat:48px;--h2:26px;--section:110px}}
+@media(max-width:809px){:root{--display:min(50px,11.8vw);--closing:42px;--h1:40px;--stat:36px;--h2:22px;--h3:20px;--h4:18px;--section:84px;--gut:20px}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--background);color:var(--on-surface);font:400 16px/1.4 var(--text);overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote{margin:0;padding:0}ul,ol{list-style:none}
+a{color:inherit}svg{display:block}
+h1{font:700 var(--display)/1 var(--head);letter-spacing:-.06em}
+h2{font:600 var(--h1)/1.1 var(--head);letter-spacing:-.08em}
+h3{font:500 var(--h2)/1.2 var(--head);letter-spacing:-.04em}
+h4,.h4{font:500 var(--h4)/1.2 var(--head);letter-spacing:-.05em}
+.muted{color:var(--on-surface-muted)}
+.wrap{max-width:1440px;margin:auto;padding-inline:var(--gut)}
+.band{padding-block:var(--section);position:relative}
+:focus-visible{outline:3px solid var(--on-surface);outline-offset:3px;border-radius:4px}
+.forest :focus-visible{outline-color:var(--on-primary)}
+.skip{position:absolute;left:-999px;top:10px;z-index:30;background:var(--surface);padding:12px 20px;border-radius:100px}.skip:focus{left:10px}
+
+/* Annotated keyword */
+.key{display:inline-block;position:relative;color:var(--secondary);transform:rotate(3.5deg);margin:0 .32em .16em .02em}
+.key svg{position:absolute;fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;overflow:visible;pointer-events:none}
+.key .ul{left:0;bottom:-.2em;width:100%;height:.22em;transform:rotate(-1.8deg)}h1 .key{margin-top:.1em;white-space:nowrap}.key .ul path{vector-effect:non-scaling-stroke}
+.key .sp{right:-.34em;top:-.12em;width:.36em;height:.36em}
+
+/* Buttons */
+.btn{--e:var(--primary);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:15px 30px;border:1px solid var(--e);border-radius:100px;box-shadow:0 4px 0 0 var(--e);background:var(--background);color:var(--on-surface);font:500 16px/1.4 var(--text);text-decoration:none;cursor:pointer;transition:background .2s,box-shadow .2s,transform .1s}
+.btn:hover{background:var(--surface);box-shadow:0 7px 0 0 var(--e)}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 0 var(--e)}
+.btn:focus-visible{border-radius:100px}
+.btn.pri{--e:var(--accent-edge);background:var(--accent);color:var(--on-accent)}.btn.pri:hover{background:var(--accent-hover)}
+.btn.nav{--e:var(--secondary);background:var(--primary);color:#fff;min-height:46px;padding:11px 30px}.btn.nav:hover{background:var(--primary-hover)}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;background:var(--background)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:84px;gap:20px}
+.logo{display:block;flex:none}.logo img{display:block;height:54px;width:auto}
+.menu{display:flex;gap:40px;align-items:center}.menu a:not(.btn){font-weight:500;text-decoration:none;padding:12px 0}
+.menu a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:6px}
+.menu .btn{display:none}.burger{display:none}
+@media(max-width:809px){
+.top .wrap{height:72px}.logo img{height:46px}.top .wrap>.btn{display:none}
+.burger{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--secondary);box-shadow:0 3px 0 0 var(--secondary);background:var(--primary);color:var(--on-primary);cursor:pointer}
+.burger:focus-visible{border-radius:50%}
+.menu{display:none;position:absolute;inset:100% 0 auto;background:var(--background);flex-direction:column;align-items:stretch;gap:0;padding:8px var(--gut) 30px;border-bottom:1px solid var(--outline)}
+.menu.open{display:flex}.menu a:not(.btn){font:500 24px/1.2 var(--head);letter-spacing:-.04em;padding:14px 0;border-bottom:1px solid var(--outline)}.menu .btn{display:flex;margin-top:22px}}
+
+/* Hero */
+.hero{text-align:center;padding-top:44px;overflow:clip;position:relative;padding-bottom:170px}
+.hero p{font-size:18px;max-width:36em;margin:26px auto 28px}.hero b{font-weight:500;color:var(--on-surface)}
+.hero .row{justify-content:center}
+.stage{position:relative;margin-top:54px;height:470px;display:flex;justify-content:center}
+.ribbon{position:absolute;left:50%;top:0;width:1700px;margin-left:-850px;height:460px}
+.ribbon text{font:500 22px var(--head);letter-spacing:1px;fill:#fff}
+.aba{position:relative;z-index:2;transform:rotate(-3deg);width:500px;max-width:92%}
+.side{position:absolute;width:250px;border-radius:20px;padding:10px;z-index:1}
+.side svg{width:100%;height:auto;border-radius:10px}
+.side.l{left:max(20px,calc(50% - 640px));top:150px;transform:rotate(-6deg);background:var(--pink)}
+.side.r{right:max(20px,calc(50% - 640px));top:10px;transform:rotate(5deg);background:var(--sky)}
+
+/* Abacus */
+.frame{--b:34px;background:var(--primary);border-radius:20px;padding:18px;border:1px solid var(--primary-hover);box-shadow:0 7px 0 0 var(--primary-hover)}
+.rods{display:grid;grid-template-columns:repeat(5,1fr);background:var(--surface-muted);border-radius:10px;padding:0 10px;position:relative}
+.rods::after{content:"";position:absolute;left:0;right:0;top:calc(var(--b)*2);height:10px;background:var(--primary)}
+.rod{position:relative;height:calc(var(--b)*7 + 10px);cursor:pointer;touch-action:manipulation}
+.rod::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--peach-edge)}
+.rod:focus-visible{outline-color:var(--accent);outline-offset:-3px;border-radius:10px;z-index:2}
+.bead{position:absolute;left:50%;top:0;width:min(74px,92%);height:var(--b);translate:-50% 0;transition:transform .22s cubic-bezier(.3,1.3,.6,1);padding:1px 0}
+.bead i{display:block;height:100%;border-radius:100px;background:var(--c);border:1px solid var(--d);box-shadow:inset 0 -6px 0 0 var(--d)}
+.read{display:flex;align-items:center;justify-content:space-between;gap:14px;color:var(--on-primary);padding:14px 4px 0;text-align:left}
+.read output{font:600 40px/1 var(--head);letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.read span{flex:1;font-size:15px}.read button{background:none;border:1px solid var(--outline-inverse);color:inherit;font:500 15px var(--text);min-height:44px;padding:0 18px;border-radius:100px;cursor:pointer}.read button:hover{background:var(--primary-hover)}
+
+/* Bands */
+.sand{background:var(--surface-muted)}.skyb{background:var(--sky)}.limeb{background:var(--lime)}.forest{background:var(--primary);color:var(--on-primary)}
+.cloud,.hills{overflow:visible}.cloud{position:absolute;left:0;bottom:100%;width:100%;height:80px;margin-bottom:-1px}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:56px}.hd p{max-width:24em;text-align:right}
+
+/* Courses */
+.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.course{border-radius:16px;padding:20px;display:flex;flex-direction:column;background:var(--bg);color:var(--fg,var(--on-surface))}
+.course.wide{grid-column:span 2}
+.art{border-radius:10px;overflow:hidden;height:210px;margin-bottom:22px}.art svg{width:100%;height:100%;transition:transform .4s}.course:hover .art svg{transform:scale(1.05)}
+.course .t{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 12px}
+.chip{display:inline-block;background:var(--background);color:var(--on-surface);border-radius:100px;padding:5px 16px;white-space:nowrap}
+.course>p{margin:10px 0 18px;color:var(--fg,var(--on-surface-muted))}
+.ticks{display:grid;gap:8px;margin-bottom:26px}.wide .ticks{grid-template-columns:1fr 1fr}.wide .art{flex:1 0 210px;height:auto;position:relative}.wide .art svg{position:absolute;inset:0}
+.ticks li{display:flex;gap:10px}.ticks svg{flex:none;width:18px;height:18px;margin-top:2px}
+.course .btn{margin-top:auto;align-self:stretch}.course.dark .btn{--e:#000}
+@media(max-width:1199px){.courses{grid-template-columns:1fr 1fr}.art{height:270px}.wide .art{flex-basis:300px}}
+@media(max-width:600px){.courses{grid-template-columns:1fr}.course.wide{grid-column:auto}.hd{display:block}.hd p{text-align:left;margin-top:18px}.art{height:214px}.wide .art{flex:0 0 200px}.wide .ticks{grid-template-columns:1fr}}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about p{font-size:18px;margin-top:22px;max-width:34em}
+.stats{position:relative;margin-right:30px}
+.stats::before{content:"";position:absolute;inset:-14px -24px -14px 40px;background:var(--peach);border-radius:20px;transform:rotate(4deg)}
+.stats dl{position:relative;border-radius:20px;padding:40px;display:grid;gap:34px}
+.stats div{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-direction:row-reverse}.stats div:nth-child(even){flex-direction:row}
+.stats dd{font:600 var(--stat)/1 var(--head);letter-spacing:-.06em}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;background:var(--pink);border-radius:20px;padding:34px 50px;margin-top:100px}
+.strip li{display:flex;gap:12px}.strip svg{flex:none;width:20px;height:20px;margin-top:3px}.strip p{margin-top:8px}
+@media(max-width:1000px){.about{grid-template-columns:1fr;gap:64px}.strip{grid-template-columns:1fr;gap:26px;padding:30px;margin-top:70px}}
+@media(max-width:600px){.stats{margin-right:14px}.stats dl{padding:28px 24px}.stats::before{inset:-8px -12px -8px 20px}.about p{font-size:16px}}
+
+/* How */
+.how{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.how h2+p{font-size:18px;margin:24px 0 44px}.how .pic{border-radius:20px;overflow:hidden}.pic svg{width:100%;height:auto}
+.steps{display:grid;gap:26px}
+.steps li{background:var(--surface);border:1px solid var(--outline);border-radius:20px;padding:30px;display:flex;gap:26px;transform:rotate(1.6deg)}.steps li:nth-child(even){transform:rotate(-1.6deg)}
+.tile{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:var(--c);border:1px solid var(--d);box-shadow:4px 4px 0 0 var(--d)}
+.tile svg{width:26px;height:26px}.steps p{margin-top:8px;max-width:30em}
+@media(max-width:1000px){.how{grid-template-columns:1fr;gap:50px}}
+@media(max-width:600px){.steps li{padding:22px;gap:18px}.how h2+p{font-size:16px;margin-bottom:30px}}
+
+/* Why */
+.why{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border-radius:20px;overflow:hidden}
+.why li{padding:36px 36px 40px;border:solid var(--outline);border-width:0 1px 1px 0;margin:0 -1px -1px 0}.why .tile{width:58px;height:58px;margin-bottom:26px}
+.why p{margin-top:10px}
+@media(max-width:1000px){.why{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.why{grid-template-columns:1fr}.why li{padding:24px;display:grid;grid-template-columns:58px 1fr;column-gap:22px}.why .tile{grid-row:span 2;margin:0}}
+
+/* Reviews */
+.mid{text-align:center;margin-bottom:76px}.mid p{margin-top:24px;font-size:18px}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:60px;max-width:1260px;margin:auto}
+.quote{position:relative;border-radius:20px;padding:44px 30px 30px;background:var(--c);display:flex;flex-direction:column;justify-content:space-between;gap:44px}
+.quote:first-child{transform:rotate(-5deg)}.quote:last-child{transform:rotate(5deg)}
+.quote blockquote{font:500 22px/1.25 var(--head);letter-spacing:-.04em}
+.star{position:absolute;left:-14px;top:-22px;width:54px;height:54px;transform:rotate(-12deg)}
+.who{display:flex;gap:14px;align-items:center}.av{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--primary);color:var(--on-primary);font:500 18px var(--head)}
+.rate{display:flex;gap:2px;margin-top:4px}.rate svg{width:16px;height:16px}
+@media(max-width:1000px){.quotes{grid-template-columns:1fr;gap:44px;max-width:520px}.quote:first-child{transform:rotate(-2.5deg)}.quote:last-child{transform:rotate(2.5deg)}}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:5fr 7fr;gap:60px;align-items:start}.faq h2+p{font-size:18px;margin:24px 0 30px}
+details{background:var(--surface);border:1px solid var(--outline);border-radius:20px;margin-bottom:14px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 30px;font:500 var(--h3)/1.2 var(--head);letter-spacing:-.04em;border-radius:20px}summary::-webkit-details-marker{display:none}summary:focus-visible{border-radius:20px}
+summary .tile{--c:var(--sky);--d:var(--sky-edge);width:38px;height:38px;box-shadow:3px 3px 0 0 var(--d)}details[open] .tile{--c:var(--lime);--d:var(--lime-edge)}
+summary .tile svg{width:18px;height:18px}
+details p{padding:0 90px 28px 30px}
+@media(max-width:1000px){.faq{grid-template-columns:1fr;gap:30px}}@media(max-width:600px){summary{padding:20px}details p{padding:0 20px 22px}}
+
+/* Demo */
+.demo{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.demo h2{font-size:var(--closing)}.demo .lead{font-size:20px;margin:30px 0 36px}
+.reach{display:grid;gap:12px;justify-items:start}.reach a{display:flex;align-items:center;min-height:44px;gap:14px;font-weight:500;text-underline-offset:5px}.reach svg{width:22px;height:22px;flex:none}
+form{background:var(--surface);border-radius:20px;border:1px solid var(--outline);padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+label{display:block;font-weight:500;margin-bottom:8px}.full{grid-column:1/-1}
+input,select{width:100%;height:52px;border:1px solid var(--on-surface-muted);border-radius:100px;background-color:var(--background);color:var(--on-surface);font:400 16px var(--text);padding:0 22px}
+input:focus-visible,select:focus-visible{border-radius:100px}
+select{appearance:none;text-overflow:ellipsis;padding-right:46px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314261D' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:18px}
+form .btn{width:100%}.small{font-size:14px;margin-top:18px;text-align:center}
+#sent{background:var(--lime);border-radius:10px;padding:18px 20px}#sent a{font-weight:500}#sent p{margin-top:6px}
+@media(max-width:1000px){.demo{grid-template-columns:1fr;gap:50px}}@media(max-width:600px){form{grid-template-columns:1fr;padding:24px 20px}}
+
+/* Footer */
+footer{padding:110px 0 150px;position:relative;overflow:clip}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1.3fr;gap:50px}
+.badge{display:inline-block;background:var(--background);border-radius:16px;padding:14px 20px}.badge img{display:block;height:58px;width:auto}
+footer a{text-decoration:none;display:inline-flex;align-items:center;min-height:36px}footer a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:5px}
+footer h3{font-size:var(--h4);margin-bottom:14px}
+.base{background:var(--primary-hover);border-radius:100px;padding:10px 30px;margin-top:70px;display:flex;justify-content:space-between;align-items:center;gap:10px 30px;flex-wrap:wrap}.base div{display:flex;gap:26px}.base a{min-height:44px}
+.hills{position:absolute;left:0;bottom:0;width:100%;height:80px}
+@media(max-width:1000px){.foot{grid-template-columns:1fr 1fr}}@media(max-width:600px){.foot{gap:36px 20px}.foot>:first-child,.foot>:last-child{grid-column:1/-1}.base{border-radius:20px;padding:16px 24px}}
+
+@media(max-width:1000px){.side{width:200px}.side.l{left:-40px}.side.r{right:-40px}}
+@media(max-width:809px){.hero{padding-top:24px;padding-bottom:130px}.hero p{font-size:16px}h1 .key{margin-inline:0}
+.stage{height:auto;margin-top:44px;flex-wrap:wrap;gap:0 24px}.ribbon{top:205px;width:1100px;margin-left:-550px;height:300px}
+.aba{flex:none;width:92%;max-width:440px;order:-1}.frame{--b:29px;padding:14px}.read output{font-size:32px}
+.side,.side.l,.side.r{position:relative;inset:auto;width:calc(50% - 22px);max-width:200px;margin-top:40px}}
+
+/* ---------- Motion ---------- */
+:root{--spring:cubic-bezier(.3,1.6,.5,1);--ease:cubic-bezier(.2,.8,.2,1);interpolate-size:allow-keywords}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important}
+.off *{animation-play-state:paused!important}
+svg :is([class^=a-],.slide,.pk,.m,.fc,.eyes,.lids){transform-box:fill-box;transform-origin:center}
+@keyframes float{from{translate:calc(var(--px,0)*var(--k,1)*1px) calc(var(--py,0)*var(--k,1)*1px)}to{translate:calc(var(--px,0)*var(--k,1)*1px) calc(var(--py,0)*var(--k,1)*1px - var(--h,14px))}}
+@keyframes sway{to{translate:-26px 0}}
+@keyframes pen{from{clip-path:inset(-60% 102% -60% -3%)}to{clip-path:inset(-60% -4% -60% -3%)}}
+@keyframes pen2{from{clip-path:inset(-60% 102% -60% -3%)}to{clip-path:inset(-60% -4% -60% -3%)}}
+@keyframes pop{0%{scale:0}70%{scale:1.3}100%{scale:1}}
+@keyframes pop2{0%{scale:0}70%{scale:1.3}100%{scale:1}}
+@keyframes wig{25%{rotate:-5deg}60%{rotate:4deg}}
+@keyframes hop{0%,100%{translate:0 0;scale:1 1}12%{scale:1.1 .88}45%{translate:0 var(--up,-34px);scale:.95 1.07}80%{translate:0 0;scale:1.08 .9}}
+@keyframes redraw{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes buzz{0%,100%{translate:0 0}25%{translate:2.2px 0}75%{translate:-2.2px 0}}
+@keyframes note{0%{opacity:0;translate:0 14px}25%{opacity:1}100%{opacity:0;translate:14px -52px;rotate:18deg}}
+@keyframes key{30%{translate:0 7px}}
+@keyframes globe{to{translate:-134px 0}}
+@keyframes rise{from{translate:0 .55em;rotate:5deg}}
+@keyframes blink{0%,94%,100%{scale:1 1}97%{scale:1 .1}}
+
+/* Header */
+.top{transition:box-shadow .3s}.rodbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--surface-muted)}
+.rodbar i{position:absolute;left:0;top:-6px;width:30px;height:15px;border-radius:20px;background:var(--accent);border:1px solid var(--accent-edge);box-shadow:inset 0 -4px 0 var(--accent-edge)}
+.logo img{transition:rotate .35s var(--spring),scale .35s var(--spring)}.logo:hover img{rotate:-4deg;scale:1.07}
+@media(min-width:810px){.menu a:not(.btn){position:relative;transition:translate .3s var(--spring)}.menu a:not(.btn):hover{text-decoration:none;translate:0 -3px}
+.menu a:not(.btn)::after{content:"";position:absolute;left:-3px;right:-3px;bottom:4px;height:9px;background:no-repeat center/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 9' preserveAspectRatio='none'%3E%3Cpath d='M1 4Q50 0 97 3M12 7Q60 4 99 8' fill='none' stroke='%23E8722C' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");clip-path:inset(0 100% 0 0);transition:clip-path .35s var(--ease)}
+.menu a:not(.btn):is(:hover,:focus-visible,.now)::after{clip-path:inset(0 -5% 0 0)}}
+@media(max-width:809px){.menu.open a{animation:rise .4s var(--ease) backwards}.menu.open a:nth-child(2){animation-delay:.05s}.menu.open a:nth-child(3){animation-delay:.1s}.menu.open a:nth-child(4){animation-delay:.15s}}
+.burger svg path{transition:translate .3s,rotate .3s}.burger[aria-expanded=true] path:first-child{translate:0 3px;rotate:45deg}.burger[aria-expanded=true] path:last-child{translate:0 -3px;rotate:-45deg}
+
+/* Buttons rise off their ledge, then press flat */
+.btn{transition:background .2s,box-shadow .22s var(--spring),translate .22s var(--spring)}
+.btn:hover{translate:0 -3px}.btn:active{transform:none;translate:0 4px;transition-duration:.06s}
+
+/* Headings */
+.w{display:inline-block;transition:translate .35s var(--spring),rotate .35s var(--spring)}.w:hover{translate:0 -.09em;rotate:-3deg}
+.hero h1 .w,.hero h1 .key{animation:rise .7s var(--spring) backwards;animation-delay:calc(var(--i)*70ms)}
+.key{transition:scale .35s var(--spring)}.key:hover{scale:1.03}
+.key.wait .ul{clip-path:inset(0 100% 0 0)}.key.wait .sp{scale:0}
+.key.in .ul{animation:pen .7s .15s var(--ease) backwards}.key.in .sp{animation:pop .45s .75s backwards}
+.key:hover .ul{animation:pen2 .6s var(--ease)}.key:hover .sp{animation:pop2 .4s .35s backwards}
+
+/* Hero */
+.aba{animation:float 4.6s ease-in-out infinite alternate;--k:6;--h:12px;transition:transform .5s var(--spring)}.aba:hover{transform:rotate(0) scale(1.02)}
+.frame{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.bead i{transition:scale .2s var(--spring),filter .2s}.bead:hover i{scale:1.09 1.12;filter:brightness(1.06)}.bead:active i{scale:1.14 .84}
+.side{transition:transform .5s var(--spring);animation:float 3.8s ease-in-out infinite alternate;--h:18px}
+.side.l{--k:-16;animation-delay:-1.4s}.side.r{--k:14;animation-delay:-2.7s}.side:hover{transform:rotate(0) scale(1.1);z-index:3}
+.stk{position:absolute;z-index:3;width:104px;height:104px;padding:0;border:0;background:none;cursor:pointer;animation:float 3.2s ease-in-out infinite alternate;--h:22px;transition:transform .5s var(--spring)}
+.stk svg{width:100%;height:100%;overflow:visible}.stk:hover{transform:scale(1.18) rotate(14deg)}.stk:active{transform:scale(.88)}.stk:focus-visible{border-radius:50%}
+.s1{left:calc(50% - 440px);top:58px;--k:26;rotate:-10deg}.s2{right:calc(50% - 470px);top:255px;--k:-24;animation-delay:-1.8s;width:92px;height:92px;rotate:8deg}
+:is(.aba,.side,.stk):is(:hover,:focus-within,:focus-visible){animation-play-state:paused}
+.lids{animation:blink 5s infinite}.s2 .lids{animation-delay:-1.7s}.m2 .lids{animation-delay:-3.1s}.m3 .lids{animation-delay:-.9s}.m4 .lids{animation-delay:-2.2s}.peek .lids{animation-delay:-4s}.eyes{transition:transform .12s linear}
+.cloud,.hills{animation:sway 7s ease-in-out infinite alternate}
+
+/* Courses: each picture performs */
+.course{position:relative;transition:translate .35s var(--spring),transform .25s ease-out,box-shadow .35s;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.course:hover{translate:0 -8px;box-shadow:0 8px 0 0 var(--eg)}.course:hover .art svg{transform:none}
+.course:hover::after,.quote:hover::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px}
+.course .chip{transition:rotate .3s var(--spring),scale .3s var(--spring)}.course.go .chip{rotate:-4deg;scale:1.08}
+.course.go .ticks svg{animation:pop .4s backwards}.go .ticks li:nth-child(2) svg{animation-delay:.07s}.go .ticks li:nth-child(3) svg{animation-delay:.14s}.go .ticks li:nth-child(4) svg{animation-delay:.21s}
+.slide{transition:translate .55s var(--spring);transition-delay:calc(var(--i)*90ms)}.go .slide{translate:var(--to) 0}
+.go .a-apple{animation:hop .9s var(--ease) 2;transform-origin:bottom}.go .a-pencil{animation:wig .5s 3;transform-origin:bottom}.go .a-globe{animation:globe 3s linear infinite}
+.go .a-line{animation:redraw .7s var(--ease) backwards;animation-delay:calc(var(--i)*.4s)}.go .a-dig{animation:pop .4s backwards;animation-delay:calc(.8s + var(--i)*.13s)}
+.go .a-rock{animation:wig 1.1s 2}.go .a-str{animation:buzz .09s linear 16}.a-note{opacity:0}.go .a-note{animation:note 1.5s infinite;animation-delay:calc(var(--i)*.45s)}
+.pk{cursor:pointer;transition:translate .09s}.pk:hover{translate:0 3px}.pk.down{translate:0 7px}.go .pk{animation:key .34s;animation-delay:calc(var(--i)*85ms)}.go .pk.free{animation:none}
+.go .a-hop{animation:hop .8s var(--ease) 2;transform-origin:bottom;animation-delay:calc(var(--i)*.22s)}.go .a-rook{animation:hop .8s .5s var(--ease);--up:-20px;transform-origin:bottom}
+.a-hop:hover,.a-rook:hover{cursor:pointer}
+
+/* About */
+.stats::before{transition:transform .5s var(--spring)}.stats:hover::before{transform:rotate(-3deg)}
+.stats dl{transition:translate .4s var(--spring)}.stats:hover dl{translate:0 -6px}
+.stats dd{transition:scale .35s var(--spring),color .25s;font-variant-numeric:tabular-nums}.stats dt{transition:translate .35s var(--spring)}.stats div:hover dd{scale:1.14;color:var(--lime)}.stats div:hover dt{translate:0 -3px}
+.strip li>svg{transition:scale .3s var(--spring)}.strip li:hover>svg{scale:1.5}.strip li h3{transition:translate .3s var(--spring)}.strip li:hover h3{translate:5px 0}
+
+/* How it works: hovering a step acts it out on the laptop */
+.steps li{position:relative;transition:transform .4s var(--spring),box-shadow .3s,background .3s;cursor:default}.steps li:is(:hover,.on){transform:rotate(0) translateX(-10px);box-shadow:0 6px 0 0 var(--d);background:color-mix(in srgb,var(--c) 38%,var(--surface))}
+.tile{transition:translate .25s var(--spring),box-shadow .25s var(--spring),background .25s}:is(.steps li,.why li,summary):is(:hover,.on) .tile{translate:4px 4px;box-shadow:0 0 0 0 var(--d)}
+.m{transition:transform .6s var(--spring),opacity .35s}.ring path{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .1s,opacity .1s}
+[data-step="3"] .ring path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .8s var(--ease),opacity .1s}[data-step="3"] .ring path+path{transition-delay:.6s}
+[data-step="1"] .m:not(.m1){opacity:.28}[data-step="1"] .m1{transform:scale(1.06)}[data-step="1"] .m1 .fc{animation:hop .9s var(--ease) infinite;--up:-14px}
+[data-step="2"] .fc{animation:hop 1.6s var(--ease) infinite;--up:-14px}[data-step="2"] .m2 .fc{animation-delay:.25s}[data-step="2"] .m3 .fc{animation-delay:.5s}[data-step="2"] .m4 .fc{animation-delay:.75s}
+[data-step="4"] .m:not(.m2){opacity:0;transform:scale(.8)}[data-step="4"] .m2{transform:translate(-90px,63px) scale(1.95)}[data-step="4"] .m2 .fc{animation:wig .9s infinite}
+
+/* Why */
+.why li{transition:background .3s}.why li:hover{background:var(--c)}.why li h3{transition:translate .3s var(--spring)}.why li:hover h3{translate:6px 0}
+.why li:hover .tile{background:var(--surface)}.why li:hover .tile svg *{animation:redraw .7s var(--ease)}
+
+/* Reviews */
+.quote{transition:transform .45s var(--spring),box-shadow .3s}.quote:hover{transform:translateY(-12px)!important;box-shadow:0 8px 0 0 var(--d);z-index:2}
+.star{transition:transform .7s var(--spring)}.quote:hover .star{transform:rotate(348deg) scale(1.3)}
+.av{transition:rotate .5s var(--spring),background .2s}.quote:hover .av{rotate:-360deg}
+.quote:hover .rate svg{animation:pop .4s backwards}.rate svg:nth-child(2){animation-delay:.07s!important}.rate svg:nth-child(3){animation-delay:.14s!important}.rate svg:nth-child(4){animation-delay:.21s!important}.rate svg:nth-child(5){animation-delay:.28s!important}
+
+/* FAQ */
+details{transition:translate .3s var(--spring),box-shadow .3s}details:hover{translate:-6px 0;box-shadow:0 4px 0 0 var(--sky-edge)}details[open]:hover{box-shadow:0 4px 0 0 var(--lime-edge)}
+details::details-content{height:0;overflow:clip;transition:height .4s var(--ease),content-visibility .4s allow-discrete}details[open]::details-content{height:auto}
+.v{transition:rotate .35s var(--spring)}details[open] .v{display:inline;rotate:90deg}
+
+/* Form */
+.f{transition:translate .25s var(--spring)}.f:focus-within{translate:0 -3px}
+input,select{transition:box-shadow .25s var(--spring),background-color .2s}input:hover,select:hover{background-color:var(--surface)}input:focus,select:focus{background-color:var(--surface);box-shadow:0 5px 0 0 var(--lime-edge)}
+.f label::after{content:"";display:inline-block;width:18px;height:18px;margin-left:8px;vertical-align:-3px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Ccircle cx='10' cy='10' r='9' fill='%23497E64'/%3E%3Cpath d='M6 10.300l2.800 2.700L14 7.500' fill='none' stroke='%23fff' stroke-width='1.800' stroke-linecap='round'/%3E%3C/svg%3E");scale:0;transition:scale .35s var(--spring)}.f.ok label::after{scale:1}
+.reach a{transition:translate .3s var(--spring)}.reach a:hover{translate:8px 0}.reach a:hover svg{animation:wig .4s 2}
+#sent:not([hidden]){animation:rise .5s var(--spring)}
+
+/* Footer */
+footer li a{position:relative;transition:translate .3s var(--spring)}footer li a::before{content:"";position:absolute;left:-18px;width:12px;height:8px;border-radius:8px;background:var(--accent);scale:0;transition:scale .3s var(--spring)}footer li a:hover{translate:18px 0}footer li a:hover::before{scale:1}
+.badge{transition:rotate .35s var(--spring)}.badge:hover{rotate:-3deg}.base a{transition:translate .25s var(--spring)}.base a:hover{translate:0 -4px}
+.peek{position:absolute;right:12%;bottom:26px;width:120px;height:120px;padding:0;border:0;background:none;cursor:pointer;translate:0 130px;transition:translate .8s var(--spring),rotate .3s}.peek svg{width:100%;height:100%;overflow:visible}.peek.up{translate:0 0}.peek.up:hover{translate:0 -26px;rotate:8deg}
+
+.bit{position:fixed;z-index:50;width:22px;height:13px;border-radius:12px;pointer-events:none}
+
+@media(max-width:1000px){.s1{left:calc(50% - 330px);top:20px}.s2{right:calc(50% - 350px)}}
+@media(max-width:809px){.stk{width:70px;height:70px}.s1{left:-14px;top:auto;bottom:-44px}.s2{right:-12px;top:auto;bottom:-40px;width:64px;height:64px}.peek{width:92px;height:92px}.steps li:is(:hover,.on){transform:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="#main" aria-label="Edora Academy, back to top"><img src="data:image/png;base64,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" width="126" height="54" alt="Edora Academy"></a>
+<button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9h16M4 15h16"/></svg></button>
+<nav class="menu" id="menu" aria-label="Main"><a href="#courses">Courses</a><a href="#how-it-works">How It Works</a><a href="#why-us">Why Us</a><a href="#testimonials">Reviews</a><a class="btn pri" href="#demo">Book Free Demo</a></nav>
+<a class="btn nav" href="#demo">Book Free Demo</a>
+</div><div class="rodbar" aria-hidden="true"><i id="bead"></i></div></header>
+
+<main id="main">
+<section class="hero"><div class="wrap">
+<h1>Empower Your Child with <k>Modern Learning</k></h1>
+<p class="muted">Personalized, skill-focused online classes for academic brilliance and beyond. <b>Experience quality online education!</b></p>
+<div class="row"><a class="btn pri" data-wa href="#demo">Book Free Demo</a><a class="btn" href="#how-it-works">See How It Works</a></div>
+</div>
+<div class="stage">
+<svg class="ribbon" viewBox="0 0 1700 460" aria-hidden="true"><path id="wave" d="M-40 400C200 420 330 170 560 200S900 420 1130 300 1440 60 1760 130" fill="none" stroke="#497E64" stroke-width="62"/><text dy="8"><textPath id="flow" href="#wave">Academic Subjects | Abacus | Vedic Math | Guitar | Piano | Chess | Academic Subjects | Abacus | Vedic Math | Guitar | Piano | Chess | Academic Subjects | Abacus | Vedic Math | Guitar | Piano | Chess | Academic Subjects | Abacus | Vedic Math | Guitar | Piano | Chess | Academic Subjects | Abacus | Vedic Math | Guitar | Piano | Chess | </textPath></text></svg>
+<div class="side l" data-art="piano" data-scene></div><button class="stk s1" type="button" data-face="#F9D8C0,18" aria-label="Friendly flower, press for confetti"></button><button class="stk s2" type="button" data-face="#D6E59A,14" aria-label="Friendly flower, press for confetti"></button>
+<div class="aba"><div class="frame forest" role="group" aria-label="Working abacus"><div class="rods" id="rods"></div><div class="read"><output id="num" aria-live="off">0</output><span>Slide the beads to build a number</span><button type="button" id="clear">Clear</button></div></div></div>
+<div class="side r" data-art="chess" data-scene></div>
+</div></section>
+
+<section class="band sand" id="courses"><svg class="cloud" data-cloud="#EAE4D3" aria-hidden="true"></svg><div class="wrap">
+<div class="hd"><h2>Our <k>Courses</k></h2><p class="muted">From academics to creative skills, we offer personalized instruction across diverse subjects</p></div>
+<div class="courses" id="cards"></div></div></section>
+
+<section class="band" id="about"><div class="wrap">
+<div class="about"><div><h2>About <k>Edora Academy</k></h2>
+<p>At Edora Academy, we believe every child deserves a tutor who truly understands their unique learning style. That's why we've revolutionized online education with our unlimited demo approach - ensuring perfect tutor-student matches before any commitment is made.</p>
+<p class="muted">Our expert tutors combine academic excellence with fun, engaging teaching methods that make learning an adventure. From traditional academics to creative skills like music and strategic thinking through chess, we nurture well-rounded development.</p></div>
+<div class="stats"><dl class="forest"><div><dt>Happy Customers</dt><dd>100+</dd></div><div><dt>Parent Satisfaction</dt><dd>100%</dd></div><div><dt>Average Rating</dt><dd>4.9★</dd></div><div><dt>Support</dt><dd>24/7</dd></div></dl></div></div>
+<ul class="strip"><li><i-tick></i-tick><div><h3 class="h4">Student-First Approach</h3><p class="muted">Every decision we make prioritizes student happiness and learning success</p></div></li><li><i-tick></i-tick><div><h3 class="h4">Proven Excellence</h3><p class="muted">Track record of academic improvement and skill development across all subjects</p></div></li><li><i-tick></i-tick><div><h3 class="h4">Perfect Matches</h3><p class="muted">Our unique process ensures ideal tutor-student compatibility every time</p></div></li></ul>
+</div></section>
+
+<section class="band" id="how-it-works" style="padding-top:0"><div class="wrap how">
+<div><h2>How It <k>Works</k></h2><p class="muted">Our unique process ensures you find the perfect tutor match</p><div class="pic" id="pic" data-step="3" data-art="match"></div></div>
+<ol class="steps" id="steps"></ol></div></section>
+
+<section class="band skyb" id="why-us"><div class="wrap">
+<div class="hd"><h2>Why <k>Edora Academy?</k></h2><p class="muted">We're revolutionizing online education with our student-first approach</p></div>
+<ul class="why" id="why"></ul></div></section>
+
+<section class="band" id="testimonials" style="overflow:clip"><div class="wrap">
+<div class="mid"><h2>What Parents <k>Say</k></h2><p class="muted">Real stories from families who found their perfect tutor match</p></div>
+<div class="quotes" id="quotes"></div></div></section>
+
+<section class="band sand" id="faq"><div class="wrap faq">
+<div><h2>Frequently Asked <k>Questions</k></h2><p class="muted">Get answers to common questions about our programs</p></div>
+<div id="qa"></div></div></section>
+
+<section class="band limeb" id="demo"><div class="wrap demo">
+<div><h2>Book Your Free <k>Demo Class</k></h2><p class="lead">Experience our teaching methodology firsthand!</p>
+<div class="reach"><a data-wa href="#demo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.800z"/><path d="M9 9c0 3 3 6 6 6l1-2-2-1-1 1c-1 0-2-1-2-2l1-1-1-2z"/></svg>Chat on WhatsApp</a><a href="tel:+917305800520"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>+91 7305800520</a><a href="mailto:admin@edoraacademy.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg>admin@edoraacademy.com</a></div></div>
+<form id="form">
+<div class="f"><label for="name">Student's Name *</label><input id="name" name="name" required></div>
+<div class="f"><label for="email">Parent's Email *</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+<div class="f"><label for="phone">Phone Number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required></div>
+<div class="f"><label for="grade">Grade/Age *</label><select id="grade" name="grade" required><option value="">Select grade/age</option><option>Kindergarten (Age 5-6)</option><option>Grade 1-3 (Age 6-9)</option><option>Grade 4-6 (Age 9-12)</option><option>Grade 7-9 (Age 12-15)</option><option>Grade 10-12 (Age 15-18)</option></select></div>
+<div class="f full"><label for="interests">Subjects of Interest *</label><select id="interests" name="interests" required><option value="">Select subject</option><option>Academic Subjects (Math, Science, English)</option><option>Abacus</option><option>Vedic Math</option><option>Guitar</option><option>Piano</option><option>Chess</option><option>Multiple Subjects</option></select></div>
+<div class="f"><label for="timing">Preferred Timing</label><select id="timing" name="timing"><option value="">Select timing</option><option>Morning (9 AM - 12 PM)</option><option>Afternoon (12 PM - 4 PM)</option><option>Evening (4 PM - 8 PM)</option><option>Flexible</option></select></div>
+<div class="f"><label for="tutor">Tutor Preference</label><select id="tutor" name="tutor"><option>No preference</option><option>Male tutor</option><option>Female tutor</option><option>Most experienced</option><option>Younger tutor</option></select></div>
+<div class="full"><button class="btn pri" type="submit">Book Free Demo</button><p class="small muted">By booking a demo, you agree to our terms of service and privacy policy.</p></div>
+<div class="full" id="sent" role="status" tabindex="-1" hidden><b class="h4">One step left: send it on WhatsApp</b><p>Your details are filled in and ready. We get your request once you send the message. If WhatsApp didn't open, <a id="again" target="_blank" rel="noopener">open it here</a> or <a id="mail">email admin@edoraacademy.com</a>.</p></div>
+</form></div></section>
+</main>
+
+<footer class="forest"><div class="wrap">
+<div class="foot"><div><span class="badge"><img src="data:image/png;base64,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" width="135" height="58" alt="Edora Academy"></span><p style="margin-top:20px;max-width:20em">Empowering students with personalized online education.</p></div>
+<div><h3>Quick Links</h3><ul><li><a href="#courses">Courses</a></li><li><a href="#how-it-works">How It Works</a></li><li><a href="#why-us">Why Us</a></li><li><a href="#testimonials">Reviews</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h3>Our Courses</h3><ul><li><a href="#academic">Academic Subjects</a></li><li><a href="#abacus">Abacus</a></li><li><a href="#vedic">Vedic Math</a></li><li><a href="#guitar">Guitar &amp; Piano</a></li><li><a href="#chess">Chess</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="tel:+917305800520">+91 7305800520</a></li><li><a href="mailto:admin@edoraacademy.com">admin@edoraacademy.com</a></li><li style="padding-top:7px">Bangalore</li></ul></div></div>
+<div class="base"><span>© 2025 Edora Academy. All rights reserved.</span><div><a href="https://www.facebook.com/edoraacademy/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/edora_academy/" target="_blank" rel="noopener">Instagram</a></div></div>
+</div><button class="peek" type="button" data-face="#F6D7E8,18" aria-label="Friendly flower, press for confetti"></button><svg class="hills" data-cloud="#497E64" aria-hidden="true"></svg></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const INK='#14261D',FOR='#1B3428',GRN='#497E64',ORG='#E8722C',CRM='#F4F0E5',SND='#EAE4D3';
+const pal=p=>`--c:var(--${p});--d:var(--${p}-edge)`;
+const tick=c=>`<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="${c}"/><path d="M6 10.300l2.800 2.700L14 7.500" fill="none" stroke="${c===CRM?FOR:'#fff'}" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+/* Annotated keywords */
+$$('k').forEach(k=>{const s=document.createElement('span');s.className='key';s.textContent=k.textContent;
+s.insertAdjacentHTML('beforeend','<svg class="ul" viewBox="0 0 300 26" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8Q150 1 262 8M30 15Q190 6 298 24"/></svg><svg class="sp" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 20L4 4M18 22L30 8M22 32L37 31"/></svg>');k.replaceWith(s)});
+$$('i-tick').forEach(t=>t.outerHTML=tick(FOR));
+
+/* Scalloped edges */
+const R=[70,52,78,46,64,84,50,72,58,80,48,66,76,54];
+$$('[data-cloud]').forEach(s=>{let x=0,o='';for(let i=0;x<3000;i++){const r=R[i%14];o+=`<circle cx="${x+r*.8}" cy="${82}" r="${r}"/>`;x+=r*1.55}
+s.setAttribute('viewBox','0 0 1440 80');s.setAttribute('preserveAspectRatio','xMinYMax slice');s.setAttribute('fill',s.dataset.cloud);s.innerHTML=o});
+
+/* Illustrations, 300 x 200 */
+const svg=(bg,b,w=300,h=200)=>`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="${w}" height="${h}" fill="${bg}"/>${b}</svg>`;
+const pawn=(x,y,s,f,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-20-62a20 20 0 1 1 40 0q0 10-8 16h7v9H12q1 18 14 29h4V0h-60v-8h4q13-11 14-29h-7v-9h7q-8-6-8-16z" fill="${f}"/><path d="M6-81a20 20 0 0 1 6 35h7v9H12q1 18 14 29h4V0H6Q14-40 6-81z" fill="${d}"/></g>`;
+const rook=(x,y,s,f,d)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30-104h14v11h9v-11H7v11h9v-11h14v26l-9 9 5 53h8V0h-68v-16h8l5-53-9-9z" fill="${f}"/><path d="M8-93h8v-11h14v26l-9 9 5 53h8V0H8z" fill="${d}"/></g>`;
+const abRow=(y,n,g,cols)=>{let o=`<path d="M50 ${y}H250" stroke="#BA9275" stroke-width="5"/>`;for(let i=0;i<8;i++){const x=i<n?64+i*19:236-(7-i)*19;const [a,b]=cols;const mv=g?i===n:i===n-1;o+=`<g class="${mv?'slide':''}" style="--i:${(y-54)/34|0};--to:${g?-39:39}px"><rect x="${x-9}" y="${y-15}" width="18" height="30" rx="9" fill="${a}"/><path d="M${x+2} ${y-15}a9 9 0 0 1 7 9v12a9 9 0 0 1-7 9z" fill="${b}"/></g>`}return o};
+const face=(x,y,c,m)=>{let p='';for(let i=0;i<6;i++){const a=i*Math.PI/3;p+=`<circle cx="${x+22*Math.cos(a)}" cy="${y+22*Math.sin(a)}" r="22" fill="${c}"/>`}return `<g class="fc">${p}<circle cx="${x}" cy="${y}" r="26" fill="${c}"/><g class="eyes"><g class="lids"><ellipse cx="${x-10}" cy="${y-6}" rx="3.500" ry="6" fill="${INK}"/><ellipse cx="${x+10}" cy="${y-6}" rx="3.500" ry="6" fill="${INK}"/></g></g><path d="M${x-14} ${y+8}q14 ${m} 28 0" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/></g>`};
+const ART={
+academic:()=>`<svg viewBox="0 -20 640 210" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect y="-200" width="640" height="410" fill="#5488B2"/><circle cx="500" cy="70" r="130" fill="#6d9cc2"/><rect y="176" width="640" height="40" fill="#1B3428"/>
+<g><rect x="70" y="142" width="220" height="34" rx="5" fill="#E8722C"/><rect x="82" y="148" width="208" height="22" fill="#F4F0E5"/><path d="M82 155h208M82 162h208" stroke="#EAE4D3" stroke-width="2"/><rect x="90" y="110" width="190" height="32" rx="5" fill="#D6E59A"/><rect x="90" y="116" width="178" height="20" fill="#F4F0E5"/><path d="M90 126h178" stroke="#EAE4D3" stroke-width="2"/><rect x="64" y="80" width="200" height="30" rx="5" fill="#1B3428"/><rect x="76" y="86" width="188" height="18" fill="#F4F0E5"/><path d="M76 95h188" stroke="#EAE4D3" stroke-width="2"/>
+<g class="a-apple"><path d="M165 80c-24 0-30-20-26-34 4-12 16-13 26-8 10-5 24-4 27 8 4 15-4 34-27 34z" fill="#E8722C"/><path d="M178 36c9 1 12 6 14 10 4 15-4 34-27 34 18-8 22-28 13-44z" fill="#B26E45"/><path d="M165 38q0-12 6-18" stroke="#14261D" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M170 28q12-14 24-6-8 12-24 6z" fill="#D6E59A"/></g></g>
+<g><path d="M452 176v-18h-26v-8h92v8h-26v18z" fill="#F9D8C0"/><circle cx="472" cy="92" r="56" fill="#C9E0F2"/><clipPath id="gl"><circle cx="472" cy="92" r="56"/></clipPath><g clip-path="url(#gl)"><g class="a-globe"><path d="M440 54q22-10 34 4t-10 22-8 22-22 2-14-20q4-20 20-28zM494 78q20-4 30 10 4 14-4 28-16 10-22-6t-4-32zM462 118q14-4 18 8t-12 20q-14-14-6-28z" fill="#497E64"/><g transform="translate(134 0)"><path d="M440 54q22-10 34 4t-10 22-8 22-22 2-14-20q4-20 20-28zM494 78q20-4 30 10 4 14-4 28-16 10-22-6t-4-32zM462 118q14-4 18 8t-12 20q-14-14-6-28z" fill="#497E64"/></g></g></g><path d="M490 40a56 56 0 0 1-14 108q30-50 14-108z" fill="#14261D" opacity=".14"/><path d="M430 34a70 70 0 1 0 90 104" fill="none" stroke="#F9D8C0" stroke-width="7" stroke-linecap="round"/></g>
+<g class="a-pencil"><g transform="translate(350 176) rotate(-14)"><path d="M-9-118h18V-26L0 0l-9-26z" fill="#F9D8C0"/><path d="M-9-118h18v88H-9z" fill="#E8722C"/><path d="M3-118h6v88H3z" fill="#B26E45"/><path d="M-9-130h18v14H-9z" fill="#F6D7E8"/><path d="M-3-9L0 0l3-9z" fill="#14261D"/></g></g></svg>`,
+abacus:()=>svg('#F4F0E5',`<rect x="34" y="14" width="232" height="176" rx="16" fill="${FOR}"/><rect x="50" y="30" width="200" height="144" rx="6" fill="#EAE4D3"/>${abRow(54,3,0,['#E8722C','#B26E45'])}${abRow(88,6,1,['#497E64','#1B3428'])}${abRow(122,2,0,['#C9E0F2','#5488B2'])}${abRow(155,5,1,['#D6E59A','#A0AF64'])}`),
+vedic:()=>svg(FOR,`<g transform="translate(36 0)" font-family="Bricolage Grotesque,sans-serif" font-weight="600" text-anchor="middle"><g stroke="${ORG}" stroke-width="4" stroke-linecap="round"><path class="a-line" style="--i:1" pathLength="1" d="M88 56L152 100"/><path class="a-line" style="--i:1.4" pathLength="1" d="M152 56L88 100"/></g><g stroke="#D6E59A" stroke-width="4" stroke-linecap="round"><path class="a-line" style="--i:0" pathLength="1" d="M74 62V92"/><path class="a-line" style="--i:.3" pathLength="1" d="M166 62V92"/></g><g font-size="50" fill="${CRM}"><text x="74" y="52">2</text><text x="166" y="52">3</text><text x="74" y="136">1</text><text x="166" y="136">2</text><text x="24" y="136" font-size="38" fill="#C9E0F2">×</text></g><path d="M12 150H206" stroke="${CRM}" stroke-width="3" stroke-linecap="round"/><g font-size="40" fill="#D6E59A">${[2,7,6].map((n,i)=>`<text class="a-dig" style="--i:${i}" x="${82+i*46}" y="192">${n}</text>`).join("")}</g></g>`),
+guitar:()=>svg('#BE8FA9',`<circle cx="230" cy="40" r="90" fill="#cba3ba"/><g class="a-rock"><g transform="translate(118 112) rotate(62)"><path d="M0 78c-46 0-66-26-62-56 3-20 20-24 18-42-4-26 14-44 44-44s48 18 44 44c-2 18 15 22 18 42 4 30-16 56-62 56z" fill="${ORG}"/><path d="M14 77c44-4 51-29 48-55-3-20-20-24-18-42 3-22-9-38-32-43 22 30 4 40 14 72s4 50-12 68z" fill="#B26E45"/><circle cy="-10" r="19" fill="${FOR}"/><rect x="-22" y="34" width="44" height="9" rx="3" fill="${FOR}"/><rect x="-9" y="-190" width="18" height="172" fill="#F9D8C0"/><path d="M-9-160H9M-9-135H9M-9-112H9M-9-91H9M-9-72H9" stroke="#BA9275" stroke-width="3"/><path class="a-str" d="M-5-190V38M0-190V38M5-190V38" stroke="${INK}" stroke-width="1.200"/></g></g>${[[206,120],[240,150],[180,160]].map(([x,y],i)=>`<g class="a-note" style="--i:${i}"><ellipse cx="${x}" cy="${y}" rx="9" ry="7" fill="#F4F0E5"/><path d="M${x+7} ${y}v-32q3 10 14 12" fill="none" stroke="#F4F0E5" stroke-width="4" stroke-linecap="round"/></g>`).join("")}`),
+piano:()=>{let o=`<path d="M0 0H300V46H0z" fill="${FOR}"/><path d="M0 40H300V50H0z" fill="${ORG}"/>`;for(let i=0;i<8;i++){const x=i*38-2;o+=`<g class="pk" data-n="${[0,2,4,5,7,9,11,12][i]}" style="--i:${i}"><path d="M${x+1} 50h36v132a8 8 0 0 1-8 8h-20a8 8 0 0 1-8-8z" fill="${i===2?'#D6E59A':i===4?'#F9D8C0':'#fff'}"/><path d="M${x+1} 172h36v10a8 8 0 0 1-8 8h-20a8 8 0 0 1-8-8z" fill="${INK}" opacity=".12"/></g>`}
+for(const i of [0,1,3,4,5,7]){const x=i*38+25;o+=`<g class="pk" data-n="${[1,3,0,6,8,10,0,13][i]}" style="--i:${i+.5}"><path d="M${x} 50h22v76a5 5 0 0 1-5 5h-12a5 5 0 0 1-5-5z" fill="${INK}"/><path d="M${x+4} 50h5v64h-5z" fill="#45564B"/></g>`}return svg('#BA9275',o)},
+chess:()=>{let o='';for(let r=0;r<3;r++)for(let c=-1;c<9;c++){const y=[112,134,162,204],k=y=>150+(c*46-160)*(.72+(y-112)/92*.62),k2=y=>150+((c+1)*46-160)*(.72+(y-112)/92*.62);o+=`<path d="M${k(y[r])} ${y[r]}L${k2(y[r])} ${y[r]}L${k2(y[r+1])} ${y[r+1]}L${k(y[r+1])} ${y[r+1]}z" fill="${(r+c)%2?'#EAE4D3':'#497E64'}"/>`}
+return svg('#D6E59A',`<circle cx="70" cy="50" r="70" fill="#c5d582"/>${o}<g class="a-hop" style="--i:1">${pawn(232,142,.75,'#F4F0E5','#d5cdb6')}</g><g class="a-rook" style="--i:0">${rook(82,168,1.2,FOR,INK)}</g><g class="a-hop" style="--i:0">${pawn(172,186,1.25,ORG,'#B26E45')}</g>`)},
+chessw:()=>{let o='';const Y=[140,164,198,250],k=(c,y)=>320+(c*74-370)*(.7+(y-140)/110*.6);for(let r=0;r<3;r++)for(let c=-3;c<13;c++)o+=`<path d="M${k(c,Y[r])} ${Y[r]}H${k(c+1,Y[r])}L${k(c+1,Y[r+1])} ${Y[r+1]}H${k(c,Y[r+1])}z" fill="${(r+c)&1?'#EAE4D3':GRN}"/>`;
+return svg('#D6E59A',`<circle cx="470" cy="70" r="130" fill="#c5d582"/>${o}<g class="a-hop" style="--i:2">${pawn(545,176,.9,CRM,'#d5cdb6')}</g><g class="a-hop" style="--i:1">${pawn(460,172,.9,CRM,'#d5cdb6')}</g><g class="a-rook" style="--i:0">${rook(375,176,1.05,CRM,'#d5cdb6')}</g><g class="a-hop" style="--i:0">${pawn(270,226,1.35,ORG,'#B26E45')}</g><g class="a-rook" style="--i:0">${rook(145,228,1.6,FOR,INK)}</g>`,640,250)},
+match:()=>{const t=(n,x,y,b,c,m)=>`<g class="m m${n}"><rect x="${x}" y="${y}" width="168" height="118" rx="14" fill="${b}"/>${face(x+84,y+58,c,m)}</g>`;
+return svg('#A0AF64',`<circle cx="560" cy="60" r="190" fill="#D6E59A"/><rect y="330" width="640" height="70" fill="${GRN}"/><rect x="118" y="30" width="404" height="292" rx="20" fill="${FOR}"/><rect x="134" y="46" width="372" height="260" rx="10" fill="${CRM}"/>${t(1,144,54,'#C9E0F2','#F9D8C0',14)}${t(3,144,180,'#F9D8C0','#C9E0F2',14)}${t(4,326,180,'#D6E59A','#F6D7E8',14)}${t(2,326,54,'#F6D7E8','#D6E59A',18)}<path d="M66 322H574l-12 26a14 14 0 0 1-13 8H91a14 14 0 0 1-13-8z" fill="${INK}"/><path d="M280 322h80v6a6 6 0 0 1-6 6h-68a6 6 0 0 1-6-6z" fill="${FOR}"/>
+<g class="ring" fill="none" stroke="${ORG}" stroke-width="7" stroke-linecap="round"><path pathLength="1" d="M336 74c70-46 180-36 178 34-2 74-150 92-188 38-20-30 4-72 60-92"/><path pathLength="1" d="M524 40l12-24M540 58l26-12M544 80l26 4"/></g>`,640,400)}};
+$$('[data-art]').forEach(e=>e.innerHTML=ART[e.dataset.art]());
+
+/* WhatsApp */
+const wa=t=>`https://wa.me/917305800520?text=${encodeURIComponent(t)}`;
+const ask=s=>wa(`Hello Edora Academy, I'd like to book a free demo${s?` for ${s}`:''}.`);
+$$('[data-wa]').forEach(a=>{a.href=ask('');a.target='_blank';a.rel='noopener'});
+
+/* Content */
+$('#cards').innerHTML=[
+['academic','Academic Subjects','Math, Science, English, Social Studies - comprehensive curriculum support','Grade 1-12',['Curriculum aligned','Homework help','Exam preparation','Concept clarity'],'--bg:var(--sky)','wide'],
+['abacus','Abacus','Mental math mastery through traditional abacus techniques','Age 5-14',['Mental calculation','Speed & accuracy','Brain development','Competition prep'],'--bg:var(--peach)',''],
+['vedic','Vedic Math','Ancient Indian mathematical techniques for faster calculations','Age 8-16',['Quick calculations','Pattern recognition','Mental agility','Confidence building'],'--bg:var(--lime)',''],
+['guitar','Guitar','Learn acoustic and electric guitar with personalized instruction','Age 6+',['Chord progressions','Song learning','Music theory','Performance skills'],'--bg:var(--pink)',''],
+['piano','Piano','Classical and contemporary piano lessons for all skill levels','Age 5+',['Technique building','Sheet music reading','Repertoire development','Recital preparation'],'--bg:var(--surface)',''],
+['chess','Chess','Strategic thinking and competitive chess training','Age 6+',['Opening strategies','Tactical patterns','Endgame mastery','Tournament prep'],'--bg:var(--primary);--fg:var(--on-primary)','wide dark forest']
+].map(([id,n,d,l,f,s,c])=>`<article class="course ${c}" id="${id}" data-scene data-tilt="3" style="${s};--eg:var(--${{academic:'sky',abacus:'peach',vedic:'lime',guitar:'pink',piano:'peach'}[id]}-edge,#000)"><div class="art">${ART[id==='chess'?'chessw':id]()}</div><div class="t"><h3>${n}</h3><span class="chip">${l}</span></div><p>${d}</p><ul class="ticks">${f.map(x=>`<li>${tick(c.includes('dark')?CRM:FOR)}${x.replace('&','&amp;')}</li>`).join('')}</ul><a class="btn" href="${ask(n)}" target="_blank" rel="noopener" aria-label="Try Free Demo: ${n}">Try Free Demo</a></article>`).join('');
+
+const ic=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p.replace(/<(path|circle|rect) /g,'<$1 pathLength="1" ')}</svg>`;
+$('#steps').innerHTML=[['Book Free Demo','Schedule your first demo class at your convenience - completely free with no strings attached','sky'],['Try Multiple Tutors','Take unlimited demo classes with different tutors until you find the perfect match for your child','lime'],['Choose Your Tutor',"Select the tutor who connects best with your child's learning style and personality",'pink'],['Begin Classes',"Start regular classes only when you're completely satisfied with your tutor choice",'peach']]
+.map(([t,d,p],i)=>`<li style="${pal(p)}"><span class="tile h4" aria-hidden="true">${i+1}</span><div><h3>${t}</h3><p class="muted">${d}</p></div></li>`).join('');
+$('#why').innerHTML=[
+['Personalized Tutor Matching',"Our unique process ensures you find the perfect tutor who understands your child's learning style",'sky','<circle cx="9" cy="8" r="3.500"/><path d="M3 20c0-4 2.500-6 6-6s6 2 6 6M15.500 10l2 2 4-4.500"/>'],
+['Unlimited Demo Classes',"Take as many demo classes as you need - no pressure, no commitment until you're happy",'lime','<path d="M12 12c-2-3-3.500-4-5.500-4a4 4 0 0 0 0 8c2 0 3.500-1 5.500-4s3.500-4 5.500-4a4 4 0 0 1 0 8c-2 0-3.500-1-5.500-4z"/>'],
+['Flexible Scheduling',"Classes that fit your family's schedule with easy rescheduling options",'pink','<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15.500l2 2 4-4"/>'],
+['Modern Teaching Methods','Interactive digital tools and engaging techniques that make learning fun and effective','peach','<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M10.500 7.500l4 2.500-4 2.500z"/>'],
+['Progress Tracking',"Regular assessments and detailed progress reports to monitor your child's growth",'sky','<path d="M4 4v16h16M8 15l4-4 3 2 5-6"/>'],
+['Safe Learning Environment','Secure online platform with verified tutors and parental oversight features','lime','<path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>']
+].map(([t,d,p,i])=>`<li style="${pal(p)}"><span class="tile">${ic(i)}</span><h3>${t}</h3><p class="muted">${d}</p></li>`).join('');
+
+const ST='M12 1.800l3.100 6.500 7.100.900-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.900z';
+$('#quotes').innerHTML=[
+['The demo classes were a game-changer! We found the perfect math tutor for Arjun. Now he actually looks forward to his classes and his grades have improved dramatically.','Priya Sharma','Parent of Arjun (Grade 7)','sky'],
+["Edora Academy's approach is brilliant. No pressure to commit until we were completely satisfied. Ananya's piano teacher is amazing - patient, skilled, and makes every lesson enjoyable.",'Rajesh Kumar','Parent of Ananya (Age 10)','pink'],
+["The chess coaching has been exceptional. Rohan went from knowing basic moves to winning his school tournament in just 6 months. The tutor's teaching style perfectly matched Rohan's learning pace.",'Meera Patel','Parent of Rohan (Grade 5)','peach']
+].map(([q,n,r,p])=>`<figure class="quote" style="${pal(p)}"><svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="${ST}" fill="${ORG}" stroke="${ORG}" stroke-width="1.500" stroke-linejoin="round"/></svg><blockquote>“${q}”</blockquote><figcaption class="who"><span class="av" aria-hidden="true">${n.split(' ').map(w=>w[0]).join('')}</span><div><div class="h4">${n}</div><div class="muted">${r}</div><div class="rate" role="img" aria-label="5 out of 5 stars">${`<svg viewBox="0 0 24 24"><path d="${ST}" fill="${FOR}"/></svg>`.repeat(5)}</div></div></figcaption></figure>`).join('');
+
+$('#qa').innerHTML=[
+['What subjects or skills does Edora Academy offer?','We offer live weekly classes in Abacus, Vedic Math, Piano, Guitar, and academic subjects like Physics and Chemistry. We can also arrange sessions for additional skills such as languages, programming, or other areas based on student interest.'],
+['Are the classes live or pre-recorded?','All classes at Edora Academy are conducted live by experienced tutors, ensuring interactive sessions with personalized attention and real-time doubt clearing.'],
+['How can I enroll in a class?','After choosing the skill you want to learn, click the demo button to connect with us on WhatsApp. Share your availability, book a free demo, and once the tutor is confirmed, you can proceed with regular weekly classes.'],
+['Can I choose my own tutor?','Yes, our flexible plans allow you to select from a range of qualified tutors, based on your learning style, goals, and subject requirements.']
+].map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}<span class="tile">${ic('<path d="M5 12h14"/><path class="v" d="M12 5v14"/>')}</span></summary><p class="muted">${a}</p></details>`).join('');
+
+/* Abacus: one five-bead above the bar, four one-beads below */
+const GOAL=[2,7,5,0,9],digits=[...GOAL],names=['Ten thousands','Thousands','Hundreds','Tens','Ones'],cols=['peach','sky','lime','pink','peach'];
+const rods=$('#rods');
+rods.innerHTML=digits.map((_,r)=>`<div class="rod" role="slider" tabindex="0" aria-label="${names[r]}" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="9">${[0,1,2,3,4].map(b=>`<div class="bead" data-b="${b}" style="${r===4?'--c:var(--accent);--d:var(--accent-edge)':pal(cols[r])}"><i></i></div>`).join('')}</div>`).join('');
+const show=()=>{[...rods.children].forEach((rod,r)=>{const v=digits[r],e=v%5;rod.setAttribute('aria-valuenow',v);
+[...rod.children].forEach((b,i)=>{b.style.transform=i?`translateY(calc(var(--b)*${i<=e?i+1:i+2} + 10px))`:`translateY(calc(var(--b)*${v>4?1:0}))`})});
+$('#num').textContent=Number(digits.join('')).toLocaleString('en-IN')};
+rods.addEventListener('click',ev=>{const b=ev.target.closest('.bead');if(!b)return;const r=[...rods.children].indexOf(b.parentNode),i=+b.dataset.b,v=digits[r],e=v%5;
+digits[r]=i?(v>4?5:0)+(i<=e?i-1:i):(v+5)%10;show()});
+rods.addEventListener('keydown',ev=>{const r=[...rods.children].indexOf(ev.target),d={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[ev.key];if(r<0)return;
+if(d)digits[r]=Math.min(9,Math.max(0,digits[r]+d));else if(/^\d$/.test(ev.key))digits[r]=+ev.key;else return;ev.preventDefault();show()});
+$('#clear').onclick=()=>{digits.fill(0);show()};show();
+
+/* Menu */
+const bg=$('#burger'),mn=$('#menu'),set=o=>{mn.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)};
+bg.onclick=()=>set(!mn.classList.contains('open'));mn.onclick=e=>{if(e.target.closest('a'))set(false)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mn.classList.contains('open')){set(false);bg.focus()}});
+
+/* Booking: opens WhatsApp with the answers filled in */
+$('#form').addEventListener('submit',e=>{e.preventDefault();burst(e.submitter||e.target);const d=new FormData(e.target),g=k=>d.get(k)||'Not specified';
+const t=`New Demo Booking Request:\n\nStudent Name: ${g('name')}\nParent Email: ${g('email')}\nPhone Number: ${g('phone')}\nGrade/Age: ${g('grade')}\nSubjects of Interest: ${g('interests')}\nPreferred Timing: ${g('timing')}\nTutor Preference: ${g('tutor')}`;
+$('#again').href=wa(t);$('#mail').href=`mailto:admin@edoraacademy.com?subject=${encodeURIComponent('New Demo Booking Request - '+g('name'))}&body=${encodeURIComponent(t)}`;
+window.open(wa(t),'_blank','noopener');$('#sent').hidden=false;$('#sent').focus()});
+
+/* ---------- Motion ---------- */
+const root=document.documentElement,mq=matchMedia('(prefers-reduced-motion:reduce)');let calm=mq.matches;
+const fine=matchMedia('(hover:hover)').matches;
+function burst(el){if(calm)return;const b=el.getBoundingClientRect();for(let i=0;i<22;i++){const d=document.createElement('i');d.className='bit';d.style.cssText=`left:${b.left+b.width/2}px;top:${b.top+b.height/2}px;background:${[ORG,'#D6E59A','#C9E0F2','#F6D7E8','#F9D8C0',GRN][i%6]}`;document.body.append(d);
+const a=Math.random()*6.28,v=80+Math.random()*150,x=Math.cos(a)*v,y=Math.sin(a)*v-90;d.animate([{transform:'none'},{transform:`translate(${x}px,${y}px) rotate(${Math.random()*500}deg)`,offset:.45,easing:'ease-in'},{transform:`translate(${x*1.3}px,${y+420}px) rotate(${Math.random()*900}deg)`,opacity:0}],{duration:1300+Math.random()*500,easing:'cubic-bezier(.1,.8,.4,1)'}).onfinish=()=>d.remove()}}
+
+$$('[data-face]').forEach(b=>{const [c,m]=b.dataset.face.split(',');b.innerHTML=`<svg viewBox="0 0 100 100" aria-hidden="true">${face(50,50,c,m)}</svg>`;b.onclick=()=>burst(b)});
+
+/* Headline words hop, keywords get drawn */
+$$('h1,h2').forEach(h=>{let i=0;[...h.childNodes].forEach(n=>{if(n.nodeType!==3){n.style?.setProperty('--i',i++);return}
+const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(w=>{if(!w.trim()){f.append(w);return}const e=document.createElement('span');e.className='w';e.textContent=w;e.style.setProperty('--i',i++);f.append(e)});n.replaceWith(f)})});
+const keyIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');e.target.classList.add('in');keyIO.unobserve(e.target)}}),{threshold:.7});
+$$('.key').forEach(k=>{if(!calm)k.classList.add('wait');keyIO.observe(k)});
+
+/* Cards settle into place as they enter; nothing is ever hidden */
+const inIO=new IntersectionObserver(es=>{let n=0;es.forEach(e=>{if(!e.isIntersecting)return;inIO.unobserve(e.target);if(calm||e.boundingClientRect.top<innerHeight*.5)return;
+e.target.animate([{translate:'0 80px',rotate:n%2?'3deg':'-3deg'},{translate:'0 0',rotate:'0deg'}],{duration:800,delay:n++*90,fill:'backwards',easing:'cubic-bezier(.25,1.35,.5,1)'})})});
+$$('.course,.stats,.strip,.pic,.steps li,.why,.quote,details,form').forEach(e=>inIO.observe(e));
+
+/* Numbers count up */
+const cIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cIO.unobserve(e.target);if(calm)return;const el=e.target,full=el.textContent,m=full.match(/^[\d.]+/)[0],dec=(m.split('.')[1]||'').length,t0=performance.now();
+const f=t=>{const p=Math.min(1,(t-t0)/1300);el.textContent=p<1?(m*(1-(1-p)**4)).toFixed(dec)+full.slice(m.length):full;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.6});
+$$('.stats dd').forEach(d=>cIO.observe(d));
+
+/* Scenes play on hover and focus, or when centred on a touch screen */
+$$('[data-scene]').forEach(s=>{const on=()=>s.classList.add('go'),off=()=>{s.classList.remove('go');s.querySelectorAll('.free').forEach(k=>k.classList.remove('free'))};
+if(fine){s.addEventListener('pointerenter',on);s.addEventListener('pointerleave',off)}s.addEventListener('focusin',on);s.addEventListener('focusout',off)});
+if(!fine){const o=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('go',e.isIntersecting)),{rootMargin:'-40% 0px -40% 0px'});$$('.course').forEach(c=>o.observe(c))}
+
+/* Playable piano: hover to press, click to hear */
+let ac;const tone=n=>{try{ac??=new (window.AudioContext||webkitAudioContext)();const t=ac.currentTime,g=ac.createGain();g.connect(ac.destination);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+1.100);
+[[1,1],[2,.3]].forEach(([k,v])=>{const o=ac.createOscillator(),h=ac.createGain();o.type='triangle';o.frequency.value=261.63*2**(n/12)*k;h.gain.value=v;o.connect(h).connect(g);o.start(t);o.stop(t+1.150)})}catch{}};
+$$('.pk').forEach(k=>{k.addEventListener('pointerdown',()=>{k.closest('svg').querySelectorAll('.pk').forEach(x=>x.classList.add('free'));k.classList.add('down');tone(+k.dataset.n);setTimeout(()=>k.classList.remove('down'),180)})});
+
+/* Steps drive the laptop */
+const pic=$('#pic'),sl=$$('#steps li'),act=i=>{pic.dataset.step=i+1;sl.forEach((l,j)=>l.classList.toggle('on',i===j))};
+sl.forEach((l,i)=>{l.addEventListener(fine?'pointerenter':'click',()=>act(i))});
+
+/* Pointer: tilt, parallax and eyes */
+const lean=(el,box,max)=>{if(!fine)return;box.addEventListener('pointermove',e=>{if(calm)return;const b=box.getBoundingClientRect();el.style.setProperty('--ry',((e.clientX-b.left)/b.width-.5)*2*max+'deg');el.style.setProperty('--rx',(.5-(e.clientY-b.top)/b.height)*2*max+'deg')});box.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})};
+$$('[data-tilt]').forEach(c=>lean(c,c,+c.dataset.tilt));lean($('.frame'),$('.aba'),9);
+const stage=$('.stage'),eyes=$$('.eyes');let mx=innerWidth/2,my=innerHeight/2,cx=0,cy=0,run=false;
+const follow=()=>{const tx=mx/innerWidth*2-1,ty=my/innerHeight*2-1;cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;stage.style.setProperty('--px',cx.toFixed(3));stage.style.setProperty('--py',cy.toFixed(3));
+eyes.map(g=>[g,g.closest('.fc').getBoundingClientRect()]).forEach(([g,b])=>{if(b.bottom<0||b.top>innerHeight)return;const dx=mx-b.left-b.width/2,dy=my-b.top-b.height/2,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/90)*5;g.style.transform=`translate(${dx/d*k}px,${dy/d*k}px)`});
+if(Math.abs(tx-cx)+Math.abs(ty-cy)>.004)requestAnimationFrame(follow);else run=false};
+if(fine)addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(!run&&!calm){run=true;requestAnimationFrame(follow)}},{passive:true});
+
+/* Ribbon text flows along its path */
+const flow=$('#flow'),rib=$('.ribbon'),hero=$('.hero');let seen=true,last=0,off=0,speed=34,want=34,per=0,raf=0;
+const stream=t=>{raf=0;if(calm||!seen)return;const dt=Math.min(.05,(t-last)/1000);last=t;speed+=(want-speed)*.05;per||=flow.getComputedTextLength()/5;off=(off+speed*dt)%per;flow.setAttribute('startOffset',off-per);raf=requestAnimationFrame(stream)};
+const go=()=>{if(!raf&&!calm&&seen){last=performance.now();raf=requestAnimationFrame(stream)}};
+document.fonts?.ready.then(()=>{per=0});rib.addEventListener('pointerenter',()=>want=170);rib.addEventListener('pointerleave',()=>want=34);
+const hIO=new IntersectionObserver(([e])=>{seen=e.isIntersecting;hero.classList.toggle('off',!seen);go()});hIO.observe(hero);
+
+/* Scroll: a bead slides along the header rod, menu marks the section */
+const bead=$('#bead'),links=$$('.menu a:not(.btn)'),secs=links.map(a=>$(a.getAttribute('href')));let tick2=false;
+const scr=()=>{tick2=false;const max=root.scrollHeight-innerHeight;bead.style.transform=`translateX(${(root.clientWidth-30)*Math.min(1,scrollY/max)}px)`;const m=innerHeight*.4;links.forEach((a,i)=>{const b=secs[i].getBoundingClientRect();a.classList.toggle('now',b.top<m&&b.bottom>m)})};
+addEventListener('scroll',()=>{if(!tick2){tick2=true;requestAnimationFrame(scr)}},{passive:true});scr();
+const pIO=new IntersectionObserver(([e])=>$('.peek').classList.toggle('up',e.isIntersecting),{threshold:.35});pIO.observe($('footer'));
+
+/* Form fields tick off as they are completed */
+$$('.f').forEach(f=>{const e=f.querySelector('input,select');if(!e)return;const ck=()=>f.classList.toggle('ok',!!e.value&&e.checkValidity()&&(e.id!=='tutor'||e.selectedIndex>0));e.addEventListener('input',ck);e.addEventListener('change',ck)});
+
+/* The abacus sets itself, one rod at a time */
+let touched=false;['pointerdown','keydown'].forEach(n=>$('.aba').addEventListener(n,()=>touched=true,true));
+if(!calm){digits.fill(0);show();GOAL.forEach((d,i)=>setTimeout(()=>{if(!touched){digits[i]=d;show()}},900+i*260))}
+
+root.classList.toggle('calm',calm);go();
+}
+</script>
+</body></html>
