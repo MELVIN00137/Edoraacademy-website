@@ -35,7 +35,7 @@ h1,h2,p{margin:0}svg{display:block}button,input,select{font:inherit;color:inheri
 
 .b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--on-surface);border-radius:100px;background:var(--background);box-shadow:0 3px 0 0 var(--on-surface);cursor:pointer;white-space:nowrap;transition:translate .15s var(--spring),box-shadow .15s var(--spring),background .15s}
 .b:hover{background:var(--surface);translate:0 -1px;box-shadow:0 4px 0 0 var(--on-surface)}.b:active{translate:0 3px;box-shadow:0 0 0 0 var(--on-surface)}
-.b.go{background:var(--accent);border-color:var(--accent-edge);box-shadow:0 3px 0 0 var(--accent-edge)}
+a.b{text-decoration:none}.b.go{background:var(--accent);border-color:var(--accent-edge);box-shadow:0 3px 0 0 var(--accent-edge)}
 .b.sq{width:40px;padding:0;flex:none}.b:disabled{opacity:.4;cursor:default;translate:none;box-shadow:none}
 .b svg,.t svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:12px 20px 14px}
@@ -86,7 +86,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 #msg{position:fixed;left:50%;bottom:26px;translate:-50% 0;z-index:9;padding:12px 20px;border-radius:100px;background:var(--primary);color:var(--on-primary);max-width:calc(100vw - 32px)}#msg button{margin-left:14px;border:0;background:none;color:var(--lime);text-decoration:underline;min-height:28px;cursor:pointer}
 @media(max-height:800px) and (min-width:810px){.bar{padding-block:6px}.tools{padding-block:7px 9px}[data-view=both] #stage{padding-bottom:11px}[data-view=both] #frame{padding-top:8px}[data-view=both] .foot{min-height:0;padding:5px 6px 6px}[data-view=both] .foot .b{min-height:34px}[data-view=both] #sheet{margin-bottom:11px}#grip{height:12px}}
 @media(max-width:1199px){.tools{gap:10px 16px}}
-@media(max-width:809px){.bar{padding:8px 14px}.bar{gap:10px 12px}.bar h1{font-size:18px;flex:1}.bar .b{padding:0 12px;font-size:14px}.seg{order:3;width:100%}.seg label{flex:1}.seg span{justify-content:center;padding:0 6px}
+@media(max-width:809px){.bar{padding:8px 14px}.bar{gap:10px 12px}.bar h1{font-size:18px;flex:1}.bar .b{padding:0 12px;font-size:14px}.bar .home{display:none}.seg{order:3;width:100%}.seg label{flex:1}.seg span{justify-content:center;padding:0 6px}
 .tools{padding:10px 14px;gap:8px 12px}#stage{padding:0 10px 14px}#frame{padding:8px 8px 0}#sheet{margin:0 10px 12px;border-radius:14px}.end{margin-left:0}input[type=range]{width:120px}#set{width:120px}#app[data-view=both]{height:auto;min-height:100dvh}[data-view=both] #abacus{flex:none;height:auto}[data-view=both] #stage{flex:none;height:380px}[data-view=both] #board{flex:none;height:640px}#grip{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -98,6 +98,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column}
 <h1>Teaching Tools</h1>
 <div class="seg" role="radiogroup" aria-label="What to show">
 <label><input type="radio" name="view" value="abacus" checked><span>Abacus</span></label><label><input type="radio" name="view" value="board"><span>Whiteboard</span></label><label><input type="radio" name="view" value="both"><span>Both</span></label></div>
+<a class="b home" href="/">Main website</a>
 <button class="b" id="full" type="button">Full screen</button>
 </header>
 <main>
